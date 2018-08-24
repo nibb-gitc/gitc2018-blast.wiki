@@ -9,7 +9,7 @@
 
 UNIXのコマンドライン操作に不安のある方は、7月に開催した、**ゲノムインフォマティクス・トレーニングコース 2018夏 準備編** [「UNIX・R・NGSの基礎」](https://github.com/nibb-unix/gitc201807-unix/wiki) を参照して、復習してください。
 
-* [コーステキスト：UNIX基本コマンド](https://github.com/nibb-unix/gitc2017a-unixr/blob/master/documents/1_UNIX_2017a.pdf)
+* [コーステキスト：UNIX基本コマンド](https://github.com/nibb-unix/gitc201807-unix/blob/master/documents/1_unix.pdf)
 
 チェックポイント
 
