@@ -43,7 +43,7 @@ coming soon
 
 ### UNIX/R 入門
 
-  * [NIBB GI トレーニングコース 2016秋 準備編](https://github.com/nibb-unix/gitc2016b-unixr/wiki)
+  * [NIBB GI トレーニングコース 2018 夏 準備編](https://github.com/nibb-unix/gitc201807-unix/wiki)
 
 UNIX 環境の構築に関する資料
 
