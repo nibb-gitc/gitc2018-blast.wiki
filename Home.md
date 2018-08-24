@@ -67,7 +67,7 @@ Programing
 * [BioPerl](https://bioperl.org)
 * [BioPython](http://biopython.org/wiki/Main_Page)
 * [R home](http://cran.r-project.org/)
-* [R japanese Wiki] (http://www.okada.jp.org/RWiki/)
+* [R japanese Wiki](http://www.okadajp.org/RWiki/)
 
 
 
