@@ -64,7 +64,7 @@ BLAST visualization
 
 Programing
 * [BioRuby](http://bioruby.open-bio.org/)
-* [BioPerl](http://www.bioperl.org/wiki/Main_Page)
+* [BioPerl](https://bioperl.org)
 * [BioPython](http://biopython.org/wiki/Main_Page)
 * [R home](http://cran.r-project.org/)
 * [R japanese Wiki] (http://www.okada.jp.org/RWiki/)
