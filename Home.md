@@ -23,7 +23,15 @@ coming soon
 
 ### 練習問題・実戦演習
 
-coming soon
+* [[練習問題１|exercise-1]]: BLAST基礎
+* [[練習問題３|exercise-3]]: クエリ配列を分割した並列BLAST実行
+* [[練習問題４|exercise-4]]: BLAST結果のテキスト処理
+* [[練習問題５|exercise-5]]: 可視化
+* [[練習問題６|exercise-6]]: BLASTDBの配列データベース機能
+* [[練習問題７|exercise-7]]: 双方向ベストヒットによるオーソログ解析
+* [[練習問題８|exercise-8]]: beyond BLAST
+
+* [[実戦演習１|case_study-1]]: BLASTによる遺伝子モデルの簡易機能アノテーション
 
 練習用のデータセット
 
