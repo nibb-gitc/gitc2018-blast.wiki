@@ -52,6 +52,20 @@ accession no.: XM_002716705 はウサギのオートファジー遺伝子ATG3で
 
 （コースでは同じ解析をCUIで行い、GUIでの結果、操作と比較します。accession#から配列を取得するステップ、複数のBLASTプログラムから適切な物を選択するステップ、BLASTを実行するステップ、BLASTの結果を解釈するステップ、これら４つのステップ全てが宿題です。）
 
+## InterProScan に関する宿題
+
+コースではコマンドライン上でCUIでInterProScan解析を行いますが、予習として、InterProのホームページ上で、GUIでのモチーフ検索をやってみましょう。
+
+accession no.: NP_001166237.1 はヒトの転写因子FoxP2タンパク質のアミノ酸配列です。このタンパク質がどのようなモチーフを持っているのか、InterProScanで調べてみましょう
+
+* [EBI InterProScan website](https://www.ebi.ac.uk/interpro/search/sequence-search)
+
+1) FoxP2 はどのようなモチーフを持っていますか？
+
+2) １で発見されたモチーフの一つについて、InterProにまとめられている当該モチーフについての説明を読みましょう。
+
+
+
 ## 遺伝子アノテーションに関する宿題
 
 ホモログ(homolog)、オーソログ(ortholog)、パラログ(paralog) の語の定義を調べなさい。
