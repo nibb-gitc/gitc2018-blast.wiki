@@ -12,6 +12,9 @@
 
 * [[宿題|homework]] (updated Aug 24, 2018)
 
+## 日程
+
+* [[program|program]]
 
 ## 講義資料 & 演習課題
 
