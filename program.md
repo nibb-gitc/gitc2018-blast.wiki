@@ -26,6 +26,6 @@
 
 15:00 - 15:15　　(coffee break)
 
-15:15 - 16:30　　BLAST を超えて（Gene Ontology, モチーフサーチ, BLAST 以外の配列解析）　　[重信]
+15:15 - 16:30　　BLAST を超えて（Gene Ontology, モチーフサーチ, BLAST 以外の配列解析）　[重信]
 
 16:30 - 17:30　　実践演習・まとめ
