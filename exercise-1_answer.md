@@ -96,6 +96,14 @@ dc-megablast
 blastn -db dmel-all-chromosome-r6.13.fasta -query yCRISPR.fas  -task blastn -outfmt "6 std qseq sseq" -ungapped
 ```
 
+ポイント１：queryを TTTTGGACACTGGAACCGNGG と、PAMサイトをNGGと指定するところがポイント。
+
+ポイント２：queryが短いので-taskがデフォルトのmegablastでは取りこぼしてします。blastnを指定。
+
+ポイント３：ギャップを許さない検索 -ungapped を指定。
+
+ポイント４：結果が見やすいように出力フォーマットをカスタマイズ。
+
 ## ex 1-8: compare two closely related genome
 
 ```
