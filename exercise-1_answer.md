@@ -114,6 +114,7 @@ blastn -query buchnera_Mp.genome.fasta -db buchnera.genome.fasta -outfmt 6 -task
 
 ```
 makeblastdb -in buchnera.genome.fasta -dbtype nucl -parse_seqids
-blastn -query pacbio_example.fa -db buchnera.genome.fasta -outfmt 6  -evalue 1.0e-20 -soft_masking yes -task blastn
+blastn -query pacbio_example.fa -db buchnera.genome.fasta -outfmt 6 -task blastn
+blastn -query pacbio_example.fa -db buchnera.genome.fasta -outfmt 0 -task blastn
 ```
 
