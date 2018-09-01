@@ -16,12 +16,30 @@ blastn -query Dmel_nos-PA.nuc.fasta  -db dmel-all-chromosome-r6.13.fasta -evalue
 
 ## ex 1-2: Homolog candidate search using BLASTP
 
+build database
 ```
 makeblastdb -in Cele.T00019.pep  -dbtype prot -parse_seqids
+```
 
-blastp -query ScATGgenes.aa.fasta -db Cele.T00019.pep -evalue 10 
+解法１ format 0
+```
+blastp -query ScATGgenes.aa.fasta -db Cele.T00019.pep -outfmt 0 -num_descriptions 1 -num_alignments 1
+```
+今回は便宜的にトップヒットをホモログとみなすことにしたので、-num_descriptions 1 -num_alignments 1 のオプションで、トップヒットのみを表示するように指定。
+
+解法２a format 6
 
 ```
+blastp -query ScATGgenes.aa.fasta -db Cele.T00019.pep -max_target_seqs 1 -outfmt 6
+```
+
+format 6,7 では、トップヒットのみの出力は -max_target_seqs 1 で実現する。
+
+解法２b format 6
+```
+blastp -query ScATGgenes.aa.fasta -db Cele.T00019.pep -max_target_seqs 1 -outfmt "6 std stitle"
+```
+発展例として、標準的なformat6に加えて、ヒットした配列のdescriptionを表示させる。 -outfmt "6 std stitle"
 
 ## ex 1-3: annotate RNA-seq contigs using blastx
 
