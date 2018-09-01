@@ -12,6 +12,8 @@ blastn -query Dmel_nos-PA.nuc.fasta  -db dmel-all-chromosome-r6.13.fasta -evalue
 
 （発展）format 6 のテーブルは、座標でソートするとわかりやすくなるだろう。
 
+（コメント）blastはsplicingのacceptor/donor サイトの塩基配列ルールまでは考慮しないので大まかなイントロン・エクソン構造しかわからない。splicingを正確に知るには専用ソフトウェアを使う必要がある。２日目に解説する。
+
 ## ex 1-2: Homolog candidate search using BLASTP
 
 ```
