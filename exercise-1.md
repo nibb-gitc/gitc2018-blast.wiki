@@ -1,6 +1,6 @@
 # Exercises
 
-特に記載の無い限り、queryやdbのデータファイルは ~/data/ 以下に。スクリプトは ~/scripts/ に置いてあります。（Mac, bias5 ともに）。
+特に記載の無い限り、queryやdbのデータファイルは ~/data/SS 以下に。スクリプトは ~/scripts/SS に置いてあります。（Mac, bias5 ともに）。
 
 解析は、data, scripts ディレクトリの下でおこなうのではなく、それぞれのexerciseごとにディレクトリをつくって、その下で作業すると良い。
 
