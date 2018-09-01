@@ -103,9 +103,8 @@ blastn の練習。バクテリア Buchnera aphidicola のゲノムを解読す�
 * query: pacbio_example.fa
 * db: buchnera.genome.fasta
 
-Q1: BLASTの結果から、このPacBio read の塩基の正確性はおおよそどれくらいといえるか。
 
-Q2: アライメントの結果から、pacbio readの特性について議論せよ。
+Q: アライメントの結果から、pacbio readの特性について議論せよ。
 
 ***
 [[解答例|exercise-1_answer]]
