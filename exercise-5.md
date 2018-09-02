@@ -10,6 +10,30 @@
 
 戦略。BLASTの結果をbed formatに変換。
 
+```
+blastn -query Dmel_nos-PA.nuc.fasta  -db dmel-all-chromosome-r6.13.fasta -evalue 1.0e-20 -outfmt 6 > ex5-6.blast.fmt6.txt
+```
+
+```
+#[ex5-6.blast.fmt6.txt]
+nos-PA	3R	100.000	473	0	0	470	942	19158513	19158985	0.0	874
+nos-PA	3R	100.000	472	0	0	1	472	19157501	19157972	0.0	872
+nos-PA	3R	99.628	269	1	0	938	1206	19159054	19159322	1.05e-137	492
+```
+blast format6 から bed への変換のRubyスクリプト blast6_to_bed.rb を用意した。（in ~/scripts/SS/）
+
+```
+$ ruby blast6_to_bed.rb ex5-6.blast.fmt6.txt > ex5-6.blast.fmt6.bed
+```
+
+```
+#[ex5-6.blast.fmt6.bed]
+3R	19158512	19158985	nos-PA	874.0	+
+3R	19157500	19157972	nos-PA	872.0	+
+3R	19159053	19159322	nos-PA	492.0	+
+```
+
+
 ## ex 5-1: Dot plot 1
 
 肺炎クラミジア Chlamydophila pneumoniae のCWL029株と、GPIC株のゲノム全長をBLASTNで比較し、dotplotを描画することによって大規模な構造多型を視覚化しなさい。
