@@ -33,6 +33,29 @@ $ ruby blast6_to_bed.rb ex5-6.blast.fmt6.txt > ex5-6.blast.fmt6.bed
 3R	19159053	19159322	nos-PA	492.0	+
 ```
 
+IGVを立ち上げる。
+
+### Create genome
+
+Menuから Genomes > Create .genome file ...
+
+以下の入力を求められる。
+
+* Unique identifier: 適当に入力、例えば、dmel-all-chromosome-r6.13
+* Descriptive name: 適当に入力、例えば、dmel-all-chromosome-r6.13
+* FASTA file: Genome のfastaファイル、今回の場合、dmel-all-chromosome-r6.13.fasta を選ぶ。
+
+OKボタン。保存場所を聞かれるので、適当な場所を指定。
+
+### Load BED file 
+
+Menu から File > Load from File ...
+
+ex5-6.blast.fmt6.bed を指定。
+
+染色体3Rのヒットした辺りをズームアップする。
+
+
 
 ## ex 5-1: Dot plot 1
 
