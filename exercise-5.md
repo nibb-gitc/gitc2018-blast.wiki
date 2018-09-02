@@ -55,7 +55,7 @@ ex5-6.blast.fmt6.bed を指定。
 
 染色体3Rのヒットした辺りをズームアップする。
 
-
+<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2018-blast/master/wiki_images/IGV_1.png"  width="600">
 
 ## ex 5-1: Dot plot 1
 
