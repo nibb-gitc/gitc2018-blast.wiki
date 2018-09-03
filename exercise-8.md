@@ -337,8 +337,10 @@ ScATGgenes.aa.fasta　には、13の酵母オートファジータンパク質�
 (bias5で実行)
 
 ```
-interproscan.sh -i ScATGgenes.aa.fasta -f XML,TSV,html --goterms --pathways --appl Pfam
+interproscan.sh -i ScATGgenes.aa.fasta -f TSV,html --goterms --pathways --appl Pfam
 ```
 
 Inspect the results.
 
+* ScATGgenes.aa.fasta.tsv
+* ScATGgenes.aa.fasta.html.tar.gz => bias5からMacに転送後、解凍。Webブラウザで内容確認。
