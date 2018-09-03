@@ -1,5 +1,7 @@
 # Exercise 
 
+特に記載の無い限り、queryやdbのデータファイルは ~/data/SS 以下にあります。スクリプトは ~/scripts/SS に置いてあります。（Mac, bias5 ともに）。
+
 ## ex8-1: map cDNA onto genome using exonerate
 
 Intron/exon構造を考慮してtranscriptをゲノムにマッピングする。（BLASTでは不可能なdonor/acceptor siteのGU/AGルールを考慮するマッピングソフトウェアが必要）
@@ -323,4 +325,20 @@ exonerate --model protein2genome --bestn 1 Dmel_nos-PA.pep.fasta  dvir_genome_sc
 ```
 
 cross-species の比較の場合、保存性の低い部分は当然アラインされない。その点を確認せよ。
+
+## ex8-5 InterProScan
+
+ScATGgenes.aa.fasta　には、13の酵母オートファジータンパク質のアミノ酸配列が含まれている。これらのタンパク質にどのようなプロテインモチーフが含まれているかInterProScanで調べる。モチーフに基づいてGeneOntology term も付す。
+
+* file: query: ScATGgenes.aa.fasta
+* program: InterProScan (on bias5 server, not Mac)
+* database: Pfam
+
+(bias5で実行)
+
+```
+interproscan.sh -i ScATGgenes.aa.fasta -f XML,TSV,html --goterms --pathways --appl Pfam
+```
+
+Inspect the results.
 
