@@ -23,6 +23,7 @@ ex3, ex4で用いた ~/work_IU/sce-spo.blast を用いる。
         % grep –h ‘^>’ sce.fas spo.fas | sed ‘s/^>//’ | sed ‘s/ /<tab>/’ > sce-spo.tit
         % add_title.pl sce-spo.oclust sce-spo.tit > sce-spo.oclust_title
 
+# 補足演習
 ## 補足演習1
 
 ここでで行った総当たりのホモロジー検索やクラスタリングの手順は、クエリとデータベースに同じ配列セットを指定することにより、ゲノム内のホモログであるパラログの解析を行うのにも使える。クエリとデータベースにsceを指定して、出芽酵母ゲノムにおけるパラログのクラスタリングを行ってみよう。ただし、この場合単連結クラスタリングでクラスタリングすると、相同性があるとは言えない配列がつながった巨大なクラスターができる危険性がより大きくなる。そこで、E-valueの閾値を10<sup>-10</sup>とより厳しくし、クエリ、サブジェクトともに、アライメントカバレッジが60%以上という条件をつけて結果をフィルタリングしてからクラスタリングすることにする。
@@ -42,11 +43,11 @@ ex3, ex4で用いた ~/work_IU/sce-spo.blast を用いる。
 
        % makeblastdb -in sce.fas -out sce -dbtype prot -parse_seqids
 
-    ローカルの計算機で直接実行する場合は以下を実行
+    BLAST検索を、ローカルの計算機で直接実行する場合は以下を実行する（スレッドは4つを指定）。-outfmtの指定のしかたに注意。
 
        % blastp –db sce –query sce.fas –outfmt “6 std qlen slen” –evalue 0.001 –num_threads 4 > sce-sce.blast
 
-    クラスタ計算機で実行する場合は、すでにex3でsce.fasに対するsplit_seq.plの実行は行っており、配列ファイルの分割は終わっている。データベースや出力ディレクトリ、および検索オプションを変更するため、qsub用のバッチファイル(qsub_blast.sh)の変数設定の部分を以下のように編集する。バッチファイルは別名qsub_blast_sce-sce.shとして保存する。
+    クラスタ計算機で配列を分割して実行する場合、すでにex3でsplit_seq.plを実行して配列ファイルsce.fasの分割は終わっている。データベースや出力ディレクトリ、および検索オプションを変更するため、qsub用のバッチファイル(qsub_blast.sh)を編集して、変数設定の部分を以下のように修正する。バッチファイルは別名qsub_blast_sce-sce.shとして保存する。
 
        DB=sce
        SEQDIR=query_sce
@@ -55,7 +56,7 @@ ex3, ex4で用いた ~/work_IU/sce-spo.blast を用いる。
 
     ジョブをサブミットする。
 
-       bias5% sub qsub_blast_sce-sce.sh
+       bias5% qsub -q blast qsub_blast_sce-sce.sh
 
     結果はblastout_sce-sceディレクトリに格納されるので、それらをまとめてsce-sce.blastとして保存する。
 
