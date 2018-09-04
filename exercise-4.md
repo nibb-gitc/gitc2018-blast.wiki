@@ -17,3 +17,5 @@ ex3で行った、出芽酵母と分裂酵母の総当たりBLAST検索で得ら
 
         % add_title.pl sce-spo.blasttop spo.tit 2 > sce-spo.blasttop.addtit
  
+## 補足演習
+上記手順では、sce-spo.blastを用いてトップヒットを抜き出した。同様の手順をex3で行ったDIAMONDによる検索結果sce-spo.diamond に対して適用し、diff_blastout.plを使って結果を比較してみよう。
