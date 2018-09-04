@@ -55,12 +55,15 @@ ex3, ex4で用いた ~/work_IU/sce-spo.blast を用いる。
 
     ジョブをサブミットする。
 
-       bias5% sub qsub_lblast_sce-sce.sh
+       bias5% sub qsub_blast_sce-sce.sh
 
     結果はblastout_sce-sceディレクトリに格納されるので、それらをまとめてsce-sce.blastとして保存する。
-出力ファイルは、通常のformat 6のタブ区切り出力の後の13カラム目以降に、クエリの長さとサブジェクトの長さのカラムが加わっている。
 
-2. scripts/IU/filter_blast.pl をコピーして編集する。スクリプトファイルは coverage_filter.pl とする。
+       bias5% cat blastout_sce-sce/* > sce-sce.blast
+
+出力ファイルは、通常の outfmt 6のタブ区切り出力の後の13カラム目以降に、クエリの長さとサブジェクトの長さのカラムが加わっている。
+
+2. Perlスクリプトによる例。scripts/IU/filter_blast.pl をコピーして編集する。スクリプトファイルは coverage_filter.pl とする。
 
          #!/usr/bin/perl
          $eval_cutoff = 1e-10;
