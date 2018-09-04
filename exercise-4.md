@@ -13,7 +13,7 @@ ex3で行った、出芽酵母と分裂酵母の総当たりBLAST検索で得ら
           （get_tophit.plを編集）
         % ./get_tophit.pl sce-spo.blast > sce-spo.blasttop
 
-3)	タイトル行を抜き出したspo.titを使ってjoinを行い、検索結果にタイトルを付ける。
+3)	タイトル行を抜き出したspo.titを使ってjoinを行い、検索結果にタイトルを付ける。スクリプトadd_title.plは~/scripts/IUの下にある。最初の引数がBLAST結果ファイル、2番目の引数がタイトルファイル、3番目の引数はBLAST結果の何カラム目にタイトル行をつけるエントリー名があるかを指定する。
 
         % add_title.pl sce-spo.blasttop spo.tit 2 > sce-spo.blasttop.addtit
  
