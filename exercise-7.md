@@ -2,7 +2,7 @@
 
 ex3, ex4で用いた ~/work_IU/sce-spo.blast を用いる。
 
-1) bit-score の大きい順にソートする。
+1) 総当たりの検索結果を、bit-score の大きい順にソートする。
 
        % sort –k 12,12nr sce-spo.blast > sce-spo.blast.sorted
 
