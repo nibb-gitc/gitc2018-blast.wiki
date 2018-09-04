@@ -48,7 +48,7 @@ bias5上もMacと同様のディレクトリ構成になっている。以下、
 9) ファイルを手元のマシン上に作業ディレクトリ上にコピーする。
 
        bias5% exit
-       % cd ~/data/IU
+       % cd ~/work_IU
        % scp bias5:data/IU/sce-spo.blast .
 
 ## DIAMONDによる総当たり検索
