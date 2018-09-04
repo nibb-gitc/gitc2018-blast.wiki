@@ -23,24 +23,22 @@ ex3, ex4で用いた ~/work_IU/sce-spo.blast を用いる。
         % grep –h ‘^>’ sce.fas spo.fas | sed ‘s/^>//’ | sed ‘s/ /<tab>/’ > sce-spo.tit
         % add_title.pl sce-spo.oclust sce-spo.tit > sce-spo.oclust_title
 
-## 補足演習
+## 補足演習1
 
+ここでで行った総当たりのホモロジー検索やクラスタリングの手順は、クエリとデータベースに同じ配列セットを指定することにより、ゲノム内のホモログであるパラログの解析を行うのにも使える。クエリとデータベースにsceを指定して、出芽酵母ゲノムにおけるパラログのクラスタリングを行ってみよう。ただし、この場合単連結クラスタリングでクラスタリングすると、相同性があるとは言えない配列がつながった巨大なクラスターができる危険性がより大きくなる。そこで、E-valueの閾値を10<sup>-10</sup>とより厳しくし、クエリ、サブジェクトともに、アライメントカバレッジが60%以上という条件をつけて結果をフィルタリングしてからクラスタリングすることにする。
 
-1) ここでで行った総当たりのホモロジー検索やクラスタリングの手順は、クエリとデータベースに同じ配列セットを指定することにより、ゲノム内のホモログであるパラログの解析を行うのにも使える。クエリとデータベースにsceを指定して、出芽酵母ゲノムにおけるパラログのクラスタリングを行ってみよう。ただし、この場合単連結クラスタリングでクラスタリングすると、相同性があるとは言えない配列がつながった巨大なクラスターができる危険性がより大きくなる。そこで、E-valueの閾値を10<sup>-10</sup>とより厳しくし、クエリ、サブジェクトともに、アライメントカバレッジが60%以上という条件をつけて結果をフィルタリングしてからクラスタリングすることにする。
+1) ex3と同様の手順でsce.fasをクエリとデータベースに指定したblastp検索を行え。ただし、カバレッジを計算するために、-outfmt 6のオプション指定において、通常の出力(std)に加えて、クエリの長さ(qlen)およびサブジェクトの長さ(slen)を合わせて出力せよ。また、実行時のE-valueの閾値は実習1と同じ0.001とせよ。
+2) 出力結果から、e-valueが10<sup>-10</sup>以下で、クエリカバレッジ (q_end – q_start + 1) / qlenおよびサブジェクトカバレッジ(s_end – s_start + 1) / slen が0.6以上という条件を満たす結果のみを抽出せよ。ex4でも用いたfilter_blastスクリプトをテンプレートとしたスクリプトとして作成せよ。
+3) 抽出した結果に対して、本実習の3), 4)の手順を行い、クラスタリングを実行せよ。
 
-    1)	ex3と同様の手順でsce.fasをクエリとデータベースに指定したblastp検索を行え。ただし、カバレッジを計算するために、-outfmt 6のオプション指定において、通常の出力(std)に加えて、クエリの長さ(qlen)およびサブジェクトの長さ(slen)を合わせて出力せよ。また、実行時のE-valueの閾値は実習1と同じ0.001とせよ。
-    2)	出力結果から、e-valueが10<sup>-10</sup>以下で、クエリカバレッジ (q_end – q_start + 1) / qlenおよびサブジェクトカバレッジ(s_end – s_start + 1) / slen が0.6以上という条件を満たす結果のみを抽出せよ。ex4でも用いたfilter_blastスクリプトをテンプレートとしたスクリプトとして作成せよ。
-    3)	抽出した結果に対して、本実習の3), 4)の手順を行い、クラスタリングを実行せよ。
-
-
-３) ゲノムのデータはNCBIのウェブページ(http://www.ncbi.nlm.nih.gov) からダウンロードできる。トップページからプルダウンメニューでデータベースに”Genome”を指定して、キーワードに生物種名を指定してゲノムデータを検索し、表示されたページの上方の枠内にあるDownload sequences in FASTA format の(genome/transcript/protein)のリンクをクリックすることによってそれぞれの配列がダウンロードできる。興味のある生物2種のタンパク質配列をダウンロードして、実習1,2の手順によってオーソログ解析を行ってみよう。その際、テキストの実習でも行ったように、配布されたファイルのエントリ名に適当な生物種名のコードを付加した上で解析するとよい。以下は、<i>S. cerevisiae</i>のタンパク質配列の各エントリー名にsce:という生物種コードを付加し、sce.fasという名前で保存する例である。
+## 補足演習2
+ゲノムのデータはNCBIのウェブページ(http://www.ncbi.nlm.nih.gov) からダウンロードできる。トップページからプルダウンメニューでデータベースに”Genome”を指定して、キーワードに生物種名を指定してゲノムデータを検索し、表示されたページの上方の枠内にあるDownload sequences in FASTA format の(genome/transcript/protein)のリンクをクリックすることによってそれぞれの配列がダウンロードできる。興味のある生物2種のタンパク質配列をダウンロードして、実習1,2の手順によってオーソログ解析を行ってみよう。その際、テキストの実習でも行ったように、配布されたファイルのエントリ名に適当な生物種名のコードを付加した上で解析するとよい。以下は、<i>S. cerevisiae</i>のタンパク質配列の各エントリー名にsce:という生物種コードを付加し、sce.fasという名前で保存する例である。
 
        % sed 's/^>/>sce:/' GCF_000146045.2_R64_protein.faa > sce.fas
 
-## 補足演習　解答
+## 補足演習1　解答
 
-1. aa
-    1. ex3 の補足演習を行っていれば、sce に対するインデックスはすでに作成済み。行っていなければ、以下で作成する。
+1. ex3 の補足演習を行っていれば、sce に対するインデックスはすでに作成済み。行っていなければ、以下で作成する。
 
        % makeblastdb -in sce.fas -out sce -dbtype prot -parse_seqids
 
@@ -48,16 +46,21 @@ ex3, ex4で用いた ~/work_IU/sce-spo.blast を用いる。
 
        % blastp –db sce –query sce.fas –outfmt “6 std qlen slen” –evalue 0.001 –num_threads 4 > sce-sce.blast
 
-    クラスタ計算機で実行する場合はqsub用のバッチファイルの変数設定の部分を以下のように編集してからサブミットする。結果はblastout_sce-sceディレクトリに格納されるので、それらをまとめてsce-sce.blastとして保存する。
+    クラスタ計算機で実行する場合は、すでにex3でsce.fasに対するsplit_seq.plの実行は行っており、配列ファイルの分割は終わっている。データベースや出力ディレクトリ、および検索オプションを変更するため、qsub用のバッチファイル(qsub_blast.sh)の変数設定の部分を以下のように編集する。バッチファイルは別名qsub_blast_sce-sce.shとして保存する。
 
-DB=sce
-SEQDIR=query_sce
-OUTPUTDIR=blastout_sce-sce
-OPTIONS=(-outfmt “6 std qlen slen” -evalue 0.001)
+       DB=sce
+       SEQDIR=query_sce
+       OUTPUTDIR=blastout_sce-sce
+       OPTIONS=(-outfmt “6 std qlen slen” -evalue 0.001)
 
+    ジョブをサブミットする。
+
+       bias5% sub qsub_lblast_sce-sce.sh
+
+    結果はblastout_sce-sceディレクトリに格納されるので、それらをまとめてsce-sce.blastとして保存する。
 出力ファイルは、通常のformat 6のタブ区切り出力の後の13カラム目以降に、クエリの長さとサブジェクトの長さのカラムが加わっている。
 
-   2. scripts/IU/filter_blast.pl をコピーして編集する。スクリプトファイルは coverage_filter.pl
+2. scripts/IU/filter_blast.pl をコピーして編集する。スクリプトファイルは coverage_filter.pl とする。
 
          #!/usr/bin/perl
          $eval_cutoff = 1e-10;
@@ -75,11 +78,13 @@ OPTIONS=(-outfmt “6 std qlen slen” -evalue 0.001)
                       print $line,"\n";
              }
          }
-スクリプトファイルをcoverage_filter.pl とする。
-% ./coverage_filter.pl blastout.sce-sce > blastout.sce-sce.filtered
+
+作成したスクリプトを実行する。
+
+       % ./coverage_filter.pl blastout.sce-sce > blastout.sce-sce.filtered
 
 
-     3) 
+3. クラスタリングを実行する。
 
-% ./slink.pl blastout.sce-sce.filtered > blasotut.sce-sce.hclust
-% ./add_title.pl sce-sce.hclust sce-spo.tit > sce-sce.hclust_title
+       % slink.pl blastout.sce-sce.filtered > blasotut.sce-sce.hclust
+       % add_title.pl sce-sce.hclust sce-spo.tit > sce-sce.hclust_title
