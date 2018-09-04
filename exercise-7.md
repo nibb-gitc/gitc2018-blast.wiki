@@ -24,7 +24,7 @@ ex3, ex4で用いた ~/work_IU/sce-spo.blast を用いる。
         % add_title.pl sce-spo.oclust sce-spo.tit > sce-spo.oclust_title
 
 ## 補足演習
-1) 上記手順では、sce-spo.blastを用いて双方向ベストヒット対を抜き出した。同様の手順をDIAMONDによる検索結果sce-spo.diamond に対して適用し、ex3で用いたdiff_blastout.plを使って結果を比較してみよう。
+
 
 1) ここでで行った総当たりのホモロジー検索やクラスタリングの手順は、クエリとデータベースに同じ配列セットを指定することにより、ゲノム内のホモログであるパラログの解析を行うのにも使える。クエリとデータベースにsceを指定して、出芽酵母ゲノムにおけるパラログのクラスタリングを行ってみよう。ただし、この場合単連結クラスタリングでクラスタリングすると、相同性があるとは言えない配列がつながった巨大なクラスターができる危険性がより大きくなる。そこで、E-valueの閾値を10<sup>-10</sup>とより厳しくし、クエリ、サブジェクトともに、アライメントカバレッジが60%以上という条件をつけて結果をフィルタリングしてからクラスタリングすることにする。
 
@@ -39,4 +39,47 @@ ex3, ex4で用いた ~/work_IU/sce-spo.blast を用いる。
 
 ## 補足演習　解答
 
- 
+1. aa
+    1. ex3 の補足演習を行っていれば、sce に対するインデックスはすでに作成済み。行っていなければ、以下で作成する。
+
+       % makeblastdb -in sce.fas -out sce -dbtype prot -parse_seqids
+
+    ローカルの計算機で直接実行する場合は以下を実行
+
+       % blastp –db sce –query sce.fas –outfmt “6 std qlen slen” –evalue 0.001 –num_threads 4 > sce-sce.blast
+
+    クラスタ計算機で実行する場合はqsub用のバッチファイルの変数設定の部分を以下のように編集してからサブミットする。結果はblastout_sce-sceディレクトリに格納されるので、それらをまとめてsce-sce.blastとして保存する。
+
+DB=sce
+SEQDIR=query_sce
+OUTPUTDIR=blastout_sce-sce
+OPTIONS=(-outfmt “6 std qlen slen” -evalue 0.001)
+
+出力ファイルは、通常のformat 6のタブ区切り出力の後の13カラム目以降に、クエリの長さとサブジェクトの長さのカラムが加わっている。
+
+   2. scripts/IU/filter_blast.pl をコピーして編集する。スクリプトファイルは coverage_filter.pl
+
+         #!/usr/bin/perl
+         $eval_cutoff = 1e-10;
+         $file = $ARGV[0];
+         open(F, $file) || die "Can't open file\n"; 
+         while ($line = <F>) {
+             chomp $line;
+             @col = split(/\t/, $line); 
+             $evalue = $col[10];
+             ($q_start, $q_end, $s_start, $s_end) = @col[6,7,8,9];
+             ($qlen, $slen) = @col[12, 13];
+             if ($evalue <= $eval_cutoff &&
+                ($q_end - $q_start + 1) / $qlen > 0.6 &&
+                ($s_end - $s_start + 1) / $slen > 0.6) {
+                      print $line,"\n";
+             }
+         }
+スクリプトファイルをcoverage_filter.pl とする。
+% ./coverage_filter.pl blastout.sce-sce > blastout.sce-sce.filtered
+
+
+     3) 
+
+% ./slink.pl blastout.sce-sce.filtered > blasotut.sce-sce.hclust
+% ./add_title.pl sce-sce.hclust sce-spo.tit > sce-sce.hclust_title
