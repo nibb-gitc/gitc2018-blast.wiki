@@ -1,0 +1,19 @@
+# 実習: BLAST結果のテキスト処理
+
+ex3で行った、出芽酵母と分裂酵母の総当たりBLAST検索で得られた結果sce-spo.blast を用いる。手順の最後で結果をローカルにマシンにコピーしていれば、bias5とローカルはほぼ同じファイル構成になっているはずなので、以下はどちらで行ってもよい。
+
+1)	grepとsed を使ってS.pombeゲノムのFASTAファイルからタイトル行を抜き出したファイルを作成する。ただし、\<tab\>はタブキーを押す。
+
+        % grep ‘^>’ spo.fas | sed ‘s/^>//’ | sed ‘s/ /<tab>/’ > spo.tit
+
+2)	各クエリに対するトップヒットで、かつE-valueが10-5以下の場合のみを抽出する。そのためのスクリプトを作成して実行する。以下は、~/scripts/IU/filter_blast.plをテンプレートとして用いて編集して、get_tophit.plというスクリプトとする例。
+
+        % cp ~/scripts/IU/filter_blast.pl get_tophit.pl
+        % emacs get_tophit.pl
+          （get_tophit.plを編集）
+        % ./get_tophit.pl sce-spo.blast > sce-spo.blasttop
+
+3)	spo.titを使ったjoinによってタイトルを付ける。
+
+        % add_title.pl sce-spo.blasttop spo.tit 2 > sce-spo.blasttop.addtit
+ 
