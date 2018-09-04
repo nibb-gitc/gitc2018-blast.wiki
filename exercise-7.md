@@ -24,5 +24,5 @@ ex3, ex4で用いた ~/work_IU/sce-spo.blast を用いる。
         % add_title.pl sce-spo.oclust sce-spo.tit > sce-spo.oclust_title
 
 ## 補足演習
-上記手順では、sce-spo.blastを用いて双方向ベストヒット対を抜き出した。同様の手順をDIAMONDによる検索結果sce-spo.diamond に対して適用し、結果を比較してみよう。
+上記手順では、sce-spo.blastを用いて双方向ベストヒット対を抜き出した。同様の手順をDIAMONDによる検索結果sce-spo.diamond に対して適用し、ex3で用いたdiff_blastout.plを使って結果を比較してみよう。
  
