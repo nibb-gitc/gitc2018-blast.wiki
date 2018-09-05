@@ -300,4 +300,37 @@ $ ruby -ne 'puts $_.sub(/\*$/, "")' MEGCR_proteins400.pep.fasta > MEGCR_proteins
 ```
 $ interproscan.sh -i MEGCR_proteins400.pep.cleaned.fasta -f TSV --goterms --pathways --appl pfam
 ```
-output: 
+output: MEGCR_proteins400.pep.cleaned.fasta.tsv
+
+Inspect the result
+
+Q1) 幾つの遺伝子にGO termがアサインできましたか？
+Q2) 合計で幾つのGO termがアサインできましたか？
+
+Ans)
+* Q1) 150 genes
+* Q2) 450 GO terms
+
+解法例
+```
+[Q1]
+$ grep GO: MEGCR_proteins400.pep.cleaned.fasta.tsv |cut -f 1 |sort |uniq |wc
+```
+
+```
+[Q2]
+Ruby script
+```Ruby
+[count_go.rb]
+txt = ARGF.read
+gos = txt.scan(/GO:\d+/)
+puts gos.size
+```
+```
+$ ruby count_go.rb  MEGCR_proteins400.pep.cleaned.fasta.tsv
+```
+
+
+  
+
+MEGCR_proteins400.pep.cleaned.fasta.tsv
