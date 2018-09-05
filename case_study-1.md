@@ -283,3 +283,21 @@ M0021845_MEGCR01        FBpp0289196     70.126  713     164     3       85      
 ```
 
 done!
+
+## 戦略3：InterProScan -- find motifs and assign GO terms
+
+### Prep
+
+Clean input peptide file. MEGCR_proteins400.pep.fasta はストップコドンは＊で表記してあるが、InterProScanは＊文字を受けつけないため、そのままだとエラーが発生する。末尾の＊を取り除く。
+
+Rubyのワンライナーを使った処理例
+```Ruby
+$ ruby -ne 'puts $_.sub(/\*$/, "")' MEGCR_proteins400.pep.fasta > MEGCR_proteins400.pep.cleaned.fasta
+```
+
+### Run InterProScan
+
+```
+$ interproscan.sh -i MEGCR_proteins400.pep.cleaned.fasta -f TSV --goterms --pathways --appl pfam
+```
+output: 
