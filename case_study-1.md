@@ -312,12 +312,11 @@ Ans)
 * Q2) 450 GO terms
 
 解法例
-```
 [Q1]
+```
 $ grep GO: MEGCR_proteins400.pep.cleaned.fasta.tsv |cut -f 1 |sort |uniq |wc
 ```
 
-```
 [Q2]
 Ruby script
 
@@ -327,11 +326,11 @@ txt = ARGF.read
 gos = txt.scan(/GO:\d+/)
 puts gos.size
 ```
+上記スクリプトをファイルに書き込み、count_go.rbの名前で保存。
+
 ```
 $ ruby count_go.rb  MEGCR_proteins400.pep.cleaned.fasta.tsv
 ```
 
 
-  
 
-MEGCR_proteins400.pep.cleaned.fasta.tsv
