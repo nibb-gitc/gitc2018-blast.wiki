@@ -320,8 +320,9 @@ $ grep GO: MEGCR_proteins400.pep.cleaned.fasta.tsv |cut -f 1 |sort |uniq |wc
 ```
 [Q2]
 Ruby script
-```Ruby
+
 [count_go.rb]
+```Ruby
 txt = ARGF.read
 gos = txt.scan(/GO:\d+/)
 puts gos.size
