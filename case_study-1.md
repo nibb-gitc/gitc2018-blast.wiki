@@ -1,4 +1,4 @@
-# Case study 1: ソラマメアブラムシの遺伝子アノテーション 
+# Case study: ソラマメアブラムシの遺伝子アノテーション 
 
 目的：非モデル昆虫「ソラマメアブラムシ」_Megoura crassicauda_  の網羅的遺伝子レパートリーを構築し、それらの機能アノテーションを行う。
 
@@ -117,25 +117,26 @@ MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top.ann
 
 これでアノテーション情報つきBLAST result table 完成
 
-less 等で中身を確認しよう。
+### Inspect the annotation table.
 
-Q1. トップヒットがBacteriaのものを抽出せよ。それらはコンタミかもしれない。
+1) less 等で中身を確認しよう。
 
-Q2. トップヒットの生物種の数を集計をせよ
+2) トップヒットがBacteriaのものを抽出せよ。それらはコンタミかもしれない。
+
+3) トップヒットの生物種の数を集計をせよ
 
 ```
- cut -f 16 MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.ann.top.txt | sort | uniq -c
-      1 Acromyrmex echinatior
-    208 Acyrthosiphon pisum
-     16 Buchnera aphidicola
-      1 Buchnera aphidicola (Diuraphis noxia)
-     37 Diuraphis noxia
-      2 Hordeum vulgare subsp. vulgare
+cut -f 16 MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top.ann |sort |uniq -c
+    157 Acyrthosiphon pisum
+     17 Buchnera aphidicola
+     18 Diuraphis noxia
+      1 Hordeum vulgare subsp. vulgare
+     72 Myzus persicae
+      1 Nilaparvata lugens
       1 Pediculus humanus corporis
       2 Sitobion avenae
-      1 Trachymyrmex zeteki
 ```
-ちなみに上は1年前の結果。
+
 
 ## 戦略2: モデル生物のホモログのアノテーション情報を利用する
 
