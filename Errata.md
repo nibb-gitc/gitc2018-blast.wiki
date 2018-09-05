@@ -7,6 +7,12 @@
     Correct: % ssh user_name@bias5.nibb.ac.jp
 
 #### p89 / bottom
-    Error:   -I proteins.fasta 
-    Correct: -i HsFoxP2.NP_01166237.aa.fas
+Search のコマンド
+```
+[Error]
+$ interproscan.sh  -I proteins.fasta -f XML,TSV --goterms --pathways
+
+[Correct]
+$ interproscan.sh  -i HsFoxP2.NP_01166237.aa.fas -f XML,TSV --goterms --pathways --appl pfam
+```
 
