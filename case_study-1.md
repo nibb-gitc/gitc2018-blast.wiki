@@ -146,7 +146,7 @@ cut -f 16 MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top.ann |sort |uniq -c
 
 2) D. melanogaster ホモログのGene Ontology (GO) termをソラマメアブラムシにアサインする。
 
-戦略１の解析は、Mac, bias4どちらでも可能。
+本解析は、Mac, biasどちらでも実行可能。
 
 ### data 
 
@@ -156,61 +156,52 @@ cut -f 16 MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top.ann |sort |uniq -c
 
 ### BLAST search
 
-タブ区切りフォーマットでBLAST結果を出力せよ。各検索、ベスト3を出力せよ。evalue cutoffは今回は1.0e-5とせよ。
+タブ区切りフォーマットでBLAST結果を出力せよ。各検索、ベスト3を出力せよ。evalue cutoffは今回は1.0e-5とせよ。-task は今回はスピード重視で、blastp-fast。（余裕があればblastpも試してみよう）。
 
 ```
 $ makeblastdb -in dmel-all-translation-r6.13.fasta -dbtype prot -parse_seqids
-$ blastp -query MEGCR_proteins400.pep.fasta -db dmel-all-translation-r6.13.fasta -num_threads 8 \
-  -max_target_seqs 3 -evalue 1.0e-5 -outfmt 6 > MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.blout6.txt 
+
+$blastp -task blastp-fast -query MEGCR_proteins400.pep.fasta -db dmel-all-translation-r6.13.fasta \
+ -num_threads 4  -max_target_seqs 3 -evalue 1.0e-5 -outfmt 6 \
+ > MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.blastp-fast.fmt6.txt
 ```
 
 Q: query の　400 contig のうちいくつが、ショウジョウバエの遺伝子とヒットしましたか？
 
-A: 242
+A: 239
 
 [解説]
 ```
-cut -f 1 MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.blout6.txt |uniq |wc
-    242     242    4114
+cut -f 1 MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.blastp-fast.fmt6.txt |uniq |wc
 ```
 
 各queryに対し、ベストヒットひとつのみを抽出せよ。
 
-* rubyスクリプト　extract_bestHSP_blastfmt6.rb 　を用意してある。（awkでコマンドライン1行でも実現可能）。
-
-[extract_bestHSP_blastfmt6.rb]
-```ruby
-query_prev = nil
-
-ARGF.each do |l|
-  a = l.chomp.split(/\t/)
-  query = a[0]
-  puts l unless query_prev == query
-  query_prev = query
-end
-```
+* rubyスクリプト　extract_bestHSP_blastfmt6.rb 　を用意してある。（awkでコマンドライン1行でも実現可能；上記戦略１を参照）。
 
 ```
-ruby extract_bestHSP_blastfmt6.rb MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.blout6.txt \ 
-  > MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.top.txt
+ruby extract_bestHSP_blastfmt6.rb MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.blastp-fast.fmt6.txt \
+  > MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.blastp-fast.fmt6.top.txt
 ```
 
-### Retrieve description line
+### Retrieve description information
+
+standard format6 にはhitした遺伝子のIDのみが含まれ、description 情報は含まれない。IDをもとにdescription 情報をblast database から抽出する。
 
 ```
-$ cut -f 2 MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.top.txt \
-  > MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.top.txt.hitids
+$ cut -f 2 MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.top.txt > tmp.ids
 
 $ blastdbcmd -db dmel-all-translation-r6.13.fasta \
-  -entry_batch MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.top.txt.hitids \
+  -entry_batch tmp.ids \
   -outfmt "%i	%t" \
-  > MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.top.txt.hitids.desc
+  > tmp.ann
 ```
 
-ふたつのファイルをマージしたければ
+MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.blastp-fast.fmt6.top.txt と tmp.ann をマージする。方法は戦略１と同様。注意点も戦略１を参照。
 
 ```
-$ paste MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.top.txt MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.top.txt.hitids.desc
+$ paste MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.top.txt tmp.ann \
+  > MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.blastp-fast.fmt6.top.ann.txt
 ```
 
 ### GO term assignment
