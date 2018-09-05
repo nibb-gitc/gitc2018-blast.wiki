@@ -4,4 +4,4 @@
 
 #### p37 / bottom
     Error:   % ssh bias5.nibb.ac.jp
-    Correct: user_name@bias5.nibb.ac.jp
+    Correct: % ssh user_name@bias5.nibb.ac.jp
