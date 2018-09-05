@@ -71,22 +71,35 @@ grep -v "^#" MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt7.2017.txt  \
 ```
 ruby scripts/extract_bestHSP_blastfmt6.rb MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.2017.txt > MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top
 ```
-（ベストヒットの抽出は、awkのワンライナーでも良い。テキストp.46参照）
 
-### Retrieve description line and tax information simultaneously
+別解：ベストヒットの抽出は、awkのワンライナーでも良い。テキストp.49参照
 
+```awk
+awk 'prev!=$1{print; prev=$1}' MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.2017.txt
+```
+
+### Retrieve description and taxonomy information 
+
+standard format6 にはhitした遺伝子のIDのみが含まれ、description や taxonomy 情報は含まれない。IDをもとにdescription や taxonomy情報をblast nr database から抽出する。
+
+まず、queryとなるIDだけを抽出する。
 ```
 $cut -f 2 MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top > tmp.ids
+```
+blastdbcmdを使って、description や taxonomy情報を取得する。
+今回は、%i (ID), %t (title = description), %T (taxid), %S (scientific name), %K (taxonomic super kindom) をタブ区切りテキストで出力する。
+
+```
 $blastdbcmd -target_only -db nr -entry_batch tmp.ids -outfmt "%i   %t      %T %S      %K" > tmp.ann
 ```
+(注)-outfmtオプションの %iや%tの間はタブ。control-v を入力後、タブを入力する。
 
-行がずれないように、wcで　tmp.ann とtmp.idsの行数が一致する事を確認しておく。
 ```
 paste MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top tmp.ann \
   > MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top.ann
 ```
 
-（上ではpasteで2つのテーブルを結合したが、ID対応の整合性は自動でチェックされないなどミスが入り込む余地があることから、実践上は、スクリプトを書いてjoinするほうがよい。Perlを使う場合はテキストp.51を参照。）
+（上ではpasteで2つのテーブルを結合したが、ID対応の整合性は自動でチェックされないなどミスが入り込む余地があることから、実践上は、スクリプトを書いてjoinするほうがよい。Perlを使う場合はテキストp.54を参照。）
 
 
 これでアノテーション情報つきBLAST result table 完成
