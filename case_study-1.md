@@ -99,7 +99,20 @@ paste MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top tmp.ann \
   > MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top.ann
 ```
 
-（上ではpasteで2つのテーブルを結合したが、ID対応の整合性は自動でチェックされないなどミスが入り込む余地があることから、実践上は、スクリプトを書いてjoinするほうがよい。Perlを使う場合はテキストp.54を参照。）
+（上ではpasteで2つのテーブルを結合したが、pasteコマンドのみではID対応の整合性は自動でチェックされないなどミスが入り込む余地がある。実際の解析においては、整合性をチェックするステップを追加するか、テーブル結合の際pasteコマンドではなくスクリプトを書いて結合するほうがよい。Perlを使う場合はテキストp.54を参照。）
+
+参考のために、queryのIDと引っ張ってきたIDが同一かどうか、つまりテーブルの１列目と13列目のaccession IDがidenticalかどうかをチェックするrubyのワンライナースクリプトを示す。
+
+```ruby
+$ruby -F"\t" -ane 'id1=$F[1].split(/\|/)[-1]; id2=$F[12].split(/\|/)[-1]; p [id1, id2, id1 == id2]' \
+MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top.ann
+
+(# outputs)
+["XP_022183371.1", "XP_022183371.1", true]
+["XP_015365033.1", "XP_015365033.1", true]
+["XP_001950788.1", "XP_001950788.1", true] #もしIDが異なっていたらfalseと表示される。
+...
+```
 
 
 これでアノテーション情報つきBLAST result table 完成
