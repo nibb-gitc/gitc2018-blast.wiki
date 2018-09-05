@@ -217,26 +217,29 @@ fasta header lineにfbgn idが必ず記載されている。
 fbgn idのみ抽出する。いろいろ方法はあるが今回はgrepコマンドを使う。
 
 ```
-$ grep -o --perl "FBgn\d+" MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.top.txt.hitids.desc 
-  > tmp.fbgn
+$ grep -o --perl "FBgn\d+" MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.blastp-fast.fmt6.top.ann.txt \
+ > tmp.fbgn
 
-$ paste MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.top.txt tmp.fbgn 
-  > MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.top.fbgn.txt
+$ paste MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.blastp-fast.fmt6.top.txt tmp.fbgn > MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.blastp-fast.fmt6.top.fbgn.txt
 
 ```
 
-[MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.top.fbgn.txt]
+[MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.blastp-fast.fmt6.top.fbgn.txt]
 ```
-M0021821_MEGCR01        FBpp0311879     75.504  645     137     8       1       633     80      715     0.0     1021    FBgn0029128
-M0021843_MEGCR01        FBpp0311959     34.887  751     415     18      1       695     82      814     5.53e-136       420     FBgn0263005
-M0021845_MEGCR01        FBpp0289196     70.126  713     164     3       85      749     73      784     0.0     1063    FBgn0259247
-M0021854_MEGCR01        FBpp0084786     70.579  656     181     6       126     776     204     852     0.0     947     FBgn0039632
+M0021821_MEGCR01	FBpp0311879	75.504	645	137	8	1	633	80	715	0.0	1021	FBgn0029128
+M0021843_MEGCR01	FBpp0311959	34.887	751	415	18	1	695	82	814	5.53e-136	420	FBgn0263005
+M0021845_MEGCR01	FBpp0289196	70.126	713	164	3	85	749	73	784	0.0	1063	FBgn0259247
+M0021854_MEGCR01	FBpp0084786	70.579	656	181	6	126	776	204	852	0.0	947	FBgn0039632
+M0021858_MEGCR01	FBpp0301220	64.435	239	79	2	1	233	1	239	4.23e-114	327	FBgn0264712
+M00
 ...
 ```
 
-3-1-2: assign GO terms
+### assign GO terms
 
-[file ruby assign_go.rb]
+gene_association.fb からショウジョウバエfbgn ID <=> GO の対応関係を読み取り、上で用意したソラマメアブラムシのアノテーションファイル　MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.blastp-fast.fmt6.top.fbgn.txt のfbgn IDから GOをアサインする。一つの遺伝子が複数のGO termを持ち得ることに注意。やや複雑な操作なので、scriptを書く必要がある。例として、Ruby scriptを示す。
+
+[assign_go.rb]
 ```ruby
 input = ARGV[0]
 nth_geneid = 12
@@ -268,8 +271,8 @@ end
 ```
 
 ```
-ruby assign_go.rb MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.top.fbgn.txt \
- > MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.top.fbgn.go.txt
+ruby assign_go.rb MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.blastp-fast.fmt6.top.fbgn.txt \
+ > MEGCR_proteins400.pep.vs.dmel-all-translation-r6.13.blastp-fast.fmt6.top.fbgn.go.txt
 ```
 
 ```
