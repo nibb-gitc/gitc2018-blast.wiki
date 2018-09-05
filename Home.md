@@ -20,14 +20,14 @@
 
 ### 講義資料
 
-* [BLAST基礎]()
-* [BLAST理論]()
-* [大規模なBLAST検索の効率化]()
-* [BLAST結果の処理法（1）テキストデータの処理]()
-* [BLAST結果の処理法（2）可視化]()
-* [BLASTDBの配列データベース機能]()
-* [BLASTを使ったオーソログ解析]()
-* [beyond BLAST]()
+* [BLAST基礎](https://github.com/nibb-gitc/gitc2018-blast/blob/master/textbook/1-BLASTbasic_HO.pdf)
+* [BLAST理論](https://github.com/nibb-gitc/gitc2018-blast/blob/master/textbook/2-BLASTinsde.pdf)
+* [大規模なBLAST検索の効率化](https://github.com/nibb-gitc/gitc2018-blast/blob/master/textbook/3-LargeScaleBLAST.pdf)
+* [BLAST結果の処理法（1）テキストデータの処理](https://github.com/nibb-gitc/gitc2018-blast/blob/master/textbook/4-BLASTText.pdf)
+* [BLAST結果の処理法（2）可視化](https://github.com/nibb-gitc/gitc2018-blast/blob/master/textbook/5-BLASTviz_HO.pdf)
+* [BLASTDBの配列データベース機能](https://github.com/nibb-gitc/gitc2018-blast/blob/master/textbook/6-BLASTDB_HO.pdf)
+* [BLASTを使ったオーソログ解析](https://github.com/nibb-gitc/gitc2018-blast/blob/master/textbook/7-ortholog.pdf)
+* [beyond BLAST](https://github.com/nibb-gitc/gitc2018-blast/blob/master/textbook/8-beyondBLAST_HO.pdf)
 
 講義資料および練習問題の著作権は基礎生物学研究所に帰属します。無断転載や営利使用を禁止します。引用等のお問い合わせは重信准教授まで (shige@nibb.ac.jp) 
 
