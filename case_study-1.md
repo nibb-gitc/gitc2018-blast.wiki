@@ -9,6 +9,8 @@
 
 ## Data
 
+dataは~/data/SS以下に、scriptsは~/scripts/SS以下にある。
+
 * MEGCR_proteins400.pep.fasta
 
 ソラマメアブラムシ RNA-seq Trinity assembly => ORF prediction => translation したもの。今回はトレーニングコースの時間内に終わるように、その中から400遺伝子だけを抽出したものを用意した。
