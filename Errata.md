@@ -1,10 +1,29 @@
 #### p8 / bottom / 2. Search
-    Error:   -outformat 6
-    Correct: -outfmt 6
+```
+[Error]
+-outformat 6
+
+[Correct]
+-outfmt 6
+```
 
 #### p37 / bottom
-    Error:   % ssh bias5.nibb.ac.jp
-    Correct: % ssh user_name@bias5.nibb.ac.jp
+```
+[Error]
+% ssh bias5.nibb.ac.jp
+
+[Correct]
+% ssh user_name@bias5.nibb.ac.jp
+```
+
+#### p59 / bottom / 3. Start server
+```
+[Error]
+$ sequencesever
+
+[Correct]
+$ sequenceserver
+```
 
 #### p89 / bottom
 Search のコマンド
