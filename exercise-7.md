@@ -37,6 +37,42 @@ ex3, ex4で用いた ~/work_IU/sce-spo.blast を用いる。
 
        % sed 's/^>/>sce:/' GCF_000146045.2_R64_protein.faa > sce.fas
 
+## 補足演習3
+
+既存のオーソロジー推定プログラムを使って解析を行う例として、DomClustによるオーソログ解析を行ってみよう。多くのオーソロジー推定プログラムでは、in-paralogの関係を正しく扱うため、ゲノム間のホモロジー検索だけでなくゲノム内のホモロジー検索結果も使う。これを1度に行うには、対象とするゲノムデータをすべて連結した配列ファイルを作って、それをクエリとデータベースに指定してホモロジー検索を行えばよい。
+
+1) sce.fasとspo.fasを連結してsce+spo.fasという配列ファイルを作成し、クエリとデータベースともにこのデータを指定してblastpによる検索を行え。E-valueの閾値は0.001とする。この結果をsce+spo.blastというファイルに格納せよ。
+2) DomClustのホームページ (http://mbgd.genome.ad.jp/domclust/ ) からdomclust.tgzのリンクをクリックしてプログラムをダウンロードし、解凍してコンパイルする。
+
+        % tar xvfz domclust.tgz
+        % cd domclust
+        % make
+
+DomClust用の入力ファイルを作成するスクリプトがディレクトリbuild_inputの下にあるので、そこに移動し、配列ファイルsce+spo.fasとBLAST結果sce+spo.blastをこのディレクトリの下にコピーする。ただし、sce+spo.fasは拡張子なしのsce+spo に名前を変更する。その上で
+
+        % make NAME=sce+spo clustering
+
+を実行すると、BLAST結果と配列ファイルとから入力ファイルが作成されて、DomClustが実行される。実行結果は、sce+spo.clustuot （オーソログクラスタリングの結果）およびsce+spo.clusttree（クラスタリングツリー）というファイルに格納される。
+
+        Cluster 29 [4]
+        spo:NP_588101.1 1       535     peroxin Pex32 (predicted) [Schizosaccharomyces pombe 972h-]
+        sce:NP_009727.3 1       413     Pex32p [Saccharomyces cerevisiae S288c]
+        sce:NP_011518.1 1       462     peroxisome biogenesis protein [Saccharomyces cerevisiae S288c]
+        sce:NP_013428.1 1       523     peroxisome biogenesis protein [Saccharomyces cerevisiae S288c]
+        ===============
+        Cluster 30 [2]
+        sce:NP_010638.3(1)      1       490     Sbe2p [Saccharomyces cerevisiae S288c]
+        sce:NP_011971.1(1)      1       480     Sbe22p [Saccharomyces cerevisiae S288c]
+        ===============
+        Cluster 31 [3]
+        sce:NP_010638.3(2)      491     864     Sbe2p [Saccharomyces cerevisiae S288c]
+        sce:NP_011971.1(2)      481     852     Sbe22p [Saccharomyces cerevisiae S288c]
+        spo:NP_594541.1(1)      1       175     GTPase activating protein (predicted) [Schizosaccharomyces pombe 972h-]
+
+
+DomClustでは、１つの配列を複数のドメインに分割して対応づけることがあり、その場合は配列名の後に(1),(2)のようにN末端から順に番号が付与される。また、ドメインの開始位置と終了位置の情報がその後に記載されている。
+
+
 ## 補足演習1　解答
 
 1. ex3 の補足演習を行っていれば、sce に対するインデックスはすでに作成済み。行っていなければ、以下で作成する。
