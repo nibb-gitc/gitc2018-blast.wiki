@@ -32,3 +32,4 @@ model_animals_prot.pal というファイルが生成される。
 
 ### Try to use the blastdb
 
+Dmel_nos-PA.pep.fasta 
