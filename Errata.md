@@ -42,6 +42,13 @@ $ sequenceserver
 [Correct]
 % makeblastdb -in sce+spo.fas -out sce+spo -dbtype prot
 ```
+### p81 / bottom
+```
+[Error]
+$ exonerate --model est2genome --bestn 1 Dmel_nos-PA.nuc.fasta Dmel_genome.3R.fasta
+
+[Correct]
+$ exonerate --model est2genome --bestn 1 Dmel_nos-PA.nuc.fasta dmel-all-chromosome-r6.13.fasta
 
 #### p89 / bottom
 Search のコマンド
