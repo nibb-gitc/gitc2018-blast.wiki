@@ -16,6 +16,18 @@
 % ssh user_name@bias5.nibb.ac.jp
 ```
 
+#### p38 / bottom
+```
+[Error]
+% **ls query_sce**
+spo.1 spo.2 spo.3 ...
+
+[Correct]
+% **ls query_sce**
+sce.1 sce.2 sce.3 ...
+```
+
+
 #### p51 / bottom
 ```
 [Error]
