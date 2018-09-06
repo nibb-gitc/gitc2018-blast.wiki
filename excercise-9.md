@@ -61,19 +61,50 @@ cel:CELE_ZK1127.1  nos-2; NanOS related                               36.6    0.
 
 既存の1つのblastdbからサブセットのデータベースを作成する。
 
-キイロショウジョウバエタンパク質アミノ酸配列のblastdbが作成済とする。染色体別にblastdbを作りたい状況を想定する。この練習問題では、3R染色体に座乗している遺伝子のみのblastdbを作成する。
+キイロショウジョウバエタンパク質アミノ酸配列のblastdbが作成済とする。染色体別にblastdbを作りたい状況を想定する。この練習問題では、3R染色体に座乗している遺伝子のみのblastdbとX染色体のblastdbを作成する。
 
 ### 前提
 
-* Dmel_nos-PA.pep.fasta
-* Cele.T00019.pep
-* mouse_proteins.pep
-
-に対するblastdbがすでにカレントディレクトリに作成されているとする。
+dmel-all-translation-r6.13.fasta に対するblastdbがすでにカレントディレクトリに作成されているとする。
 
 （参考）新たに作成する場合
 ```
 makeblastdb -in FASTA_FILE -dbtype prot -parse_seqids
 ```
 
-### Build a combined blastdb
+### Create a list of genes on chromosome 3R or X
+
+3R に存在する遺伝子のIDのリストを準備する。
+
+```
+$ grep "loc=3R" dmel-all-translation-r6.13.fasta | \
+ ruby -ne 'puts /^>(FBpp\d+)/.match($_)[1]' > dmel_prot_chr3R_ids.list
+```
+
+X に存在する遺伝子のIDのリストを準備する。
+
+```
+$ grep "loc=X" dmel-all-translation-r6.13.fasta | \
+ ruby -ne 'puts /^>(FBpp\d+)/.match($_)[1]' > dmel_prot_chrX_ids.list
+```
+
+### Build a subset blastdb
+
+```
+$ blastdb_aliastool -db dmel-all-translation-r6.13.fasta -seqidlist dmel_prot_chr3R_ids.list \
+  -dbtype prot -out dmel_prot_chr3R  -title "Dmel prot chr3R"
+```
+
+dmel_prot_chr3R.pal ができていれば完成。
+
+同様な方法で X 染色体のdbも作成。
+
+### Try to use
+
+Dmel_nos-PA.pep.fasta は3Rに座乗する遺伝子である。dmel_prot_chr3R に対してはヒットするが、dmel_prot_chrXに対してはヒットしないことを確認せよ。
+
+```
+blastp -db dmel_prot_chr3R  -query Dmel_nos-PA.pep.fasta
+blastp -db dmel_prot_chrX  -query Dmel_nos-PA.pep.fasta
+```
+
