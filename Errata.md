@@ -42,7 +42,7 @@ $ sequenceserver
 [Correct]
 % makeblastdb -in sce+spo.fas -out sce+spo -dbtype prot
 ```
-### p81 / bottom
+#### p81 / bottom
 ```
 [Error]
 $ exonerate --model est2genome --bestn 1 Dmel_nos-PA.nuc.fasta Dmel_genome.3R.fasta
