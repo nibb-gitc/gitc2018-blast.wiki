@@ -51,6 +51,15 @@ $ exonerate --model est2genome --bestn 1 Dmel_nos-PA.nuc.fasta Dmel_genome.3R.fa
 $ exonerate --model est2genome --bestn 1 Dmel_nos-PA.nuc.fasta dmel-all-chromosome-r6.13.fasta
 ```
 
+#### p82 / top
+```
+[Error]
+$ exonerate --model est2genome --bestn 1 Dmel_nos-PA.nuc.fasta Dmel_genome.3R.fasta
+
+[Correct]
+$ exonerate --model protein2genome --bestn 1 Dmel_nos-PA.pep.fasta dmel-all-chromosome-r6.13.fasta
+```
+
 #### p89 / bottom
 Search のコマンド
 ```
