@@ -34,6 +34,15 @@ $ sequencesever
 $ sequenceserver
 ```
 
+#### p72 / bottom
+```
+[Error]
+% makeblastdb -in sce+spo.fas -out sce+spo
+
+[Correct]
+% makeblastdb -in sce+spo.fas -out sce+spo -dbtype prot
+```
+
 #### p89 / bottom
 Search のコマンド
 ```
