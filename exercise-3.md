@@ -51,7 +51,7 @@ bias5上もMacと同様のディレクトリ構成になっている。以下、
 
        bias5% exit
        % cd ~/work_IU
-       % scp bias5:data/IU/sce-spo.blast .
+       % scp ユーザ名@bias5:work_IU/sce-spo.blast .
 
 ## DIAMONDによる総当たり検索
 前項で行ったのと全く同じ検索をDIAMONDで行う。DIAMONDによる検索は軽いので、以下は、bias5にログインして行っても、mac上で行ってもよい。
