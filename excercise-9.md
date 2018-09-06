@@ -55,3 +55,25 @@ cel:CELE_ZK1127.1  nos-2; NanOS related                               36.6    0.
 ...
 ```
 ショウジョウバエの自分自身にヒットしていること、mouse, C. elegans のホモログにヒットしていることがが確認できた。
+
+
+## ex9-2: blastdb_alias: Create a subset of a BLAST databases 
+
+既存の1つのblastdbからサブセットのデータベースを作成する。
+
+キイロショウジョウバエ、センチュウ、マウスのタンパク質アミノ酸配列のblastdbがそれぞれの生物種ですでに作成済みとする。この3つのblastdbを一つにまとめて、"model organism blastdb" として活用したい。
+
+### 前提
+
+* Dmel_nos-PA.pep.fasta
+* Cele.T00019.pep
+* mouse_proteins.pep
+
+に対するblastdbがすでにカレントディレクトリに作成されているとする。
+
+（参考）新たに作成する場合
+```
+makeblastdb -in FASTA_FILE -dbtype prot -parse_seqids
+```
+
+### Build a combined blastdb
