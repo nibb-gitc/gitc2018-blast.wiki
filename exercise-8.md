@@ -156,7 +156,7 @@ exonerate --model est2genome --bestn 1 --showtargetgff yes  ddsx_NM_001300291.1.
 
 ## ex8-3: map protein onto genome using exonerate
 
-Intron/exon構造を考慮してtranscriptをゲノムにマッピングする。（BLASTでは不可能なdonor/acceptor siteのGU/AGルールを考慮するマッピングソフトウェアが必要）
+Intron/exon構造を考慮してproteinをゲノムにマッピングする。（BLASTでは不可能なdonor/acceptor siteのGU/AGルールを考慮するマッピングソフトウェアが必要）
 
 Exonerate を使う
 
