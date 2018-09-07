@@ -27,16 +27,6 @@ spo.1 spo.2 spo.3 ...
 sce.1 sce.2 sce.3 ...
 ```
 
-
-#### p51 / bottom
-```
-[Error]
-% perl filter_blast.pl sce-spo.blast
-
-[Correct]
-% filter_blast.pl sce-spo.blast
-```
-
 #### p59 / bottom / 3. Start server
 ```
 [Error]
