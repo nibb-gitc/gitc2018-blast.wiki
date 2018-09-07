@@ -11,7 +11,7 @@ Exonerate を使う
 
 * file: query: Dmel_nos-PA.nuc.fasta
 * file: db: dmel-all-chromosome-r6.13.fasta
-* program: exonerate [bias4上で解析してください。Macにはインストールされていません。]
+* program: exonerate [bias5上で解析してください。Macにはインストールされていません。]
 
 ```
 exonerate --model est2genome --bestn 1 Dmel_nos-PA.nuc.fasta dmel-all-chromosome-r6.13.fasta
