@@ -79,6 +79,7 @@ BLAST
 
 BLAST visualization
 
+* [IGV](http://software.broadinstitute.org/software/igv/)
 * [kablammo](http://kablammo.wasmuthlab.org/)
 * [SequenceServer](http://www.sequenceserver.com/)
 
