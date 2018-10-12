@@ -51,7 +51,7 @@ coming soon
 
 練習用のスクリプト
 
-coming soon
+* [scripts](https://github.com/nibb-gitc/gitc2018-blast/tree/master/scripts)
 
 ### Errata
 
