@@ -47,7 +47,7 @@
 
 練習用のデータセット
 
-coming soon
+* [dataset](http://www.nibb.ac.jp/cproom/gitc/)
 
 練習用のスクリプト
 
