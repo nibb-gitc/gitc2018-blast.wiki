@@ -47,7 +47,7 @@
 
 練習用のデータセット
 
-* [dataset](http://www.nibb.ac.jp/cproom/gitc/)
+* [dataset](http://www.nibb.ac.jp/cproom/gitc/blast2018.html)
 
 練習用のスクリプト
 
